@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>記事の図</title>
+<!--
+  記事の図の見本。1つの図を class="figure" と id を持つ要素で囲む。
+  id がそのまま PNG のファイル名になる（例: id="fig-before" → fig-before.png）。
+  色はブログ本体（src/styles の $primary 系）に合わせてある。
+
+  撮り方:
+    node .claude/skills/writing-blog/scripts/figures.mjs check この.html
+    node .claude/skills/writing-blog/scripts/figures.mjs shot  この.html static/images/blog/<slug>
+-->
+<style>
+  :root {
+    --primary: #1bd77f;        /* ブログの $primary */
+    --primary-dark: #15a863;   /* $primary-dark */
+    --primary-deeper: #288378; /* $primary-deeper */
+    --ink: #24292f;
+    --sub: #656d76;
+    --bg: #ffffff;
+    --soft: #f6f8fa;
+    --line: #adb5bd;
+    --note: #ffd84d;           /* スクリーンショットの注記だけに使う */
+  }
+  body { margin: 0; padding: 24px; background: #e9ecef; font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; color: var(--ink); }
+  .figure { width: 1000px; padding: 48px; box-sizing: border-box; background: var(--bg); margin-bottom: 32px; }
+  .title { font-size: 40px; font-weight: 700; margin: 0 0 36px; }
+  .row { display: flex; align-items: center; gap: 28px; }
+  .box { border-radius: 18px; padding: 32px 36px; font-size: 36px; font-weight: 700; line-height: 1.35; text-align: center; }
+  .box small { display: block; font-size: 32px; font-weight: 400; color: var(--sub); margin-top: 8px; }
+  .main { background: linear-gradient(135deg, var(--primary), var(--primary-deeper)); color: #fff; }
+  .main small { color: #eafff4; }
+  .sub { background: var(--soft); box-shadow: 0 6px 18px rgba(40, 131, 120, 0.18); }
+  .row .box { flex: 1; }
+  .arrow { font-size: 44px; color: var(--primary-dark); font-weight: 700; }
+  .caption { font-size: 32px; color: var(--sub); margin-top: 28px; }
+</style>
+</head>
+<body>
+
+<!-- 例: 困りごとの図。主役の箱は1つ、要素は横に3つまで -->
+<div class="figure" id="fig-before">
+  <p class="title">RSSリーダーだと続かない</p>
+  <div class="row">
+    <div class="box sub">技術ブログ<small>毎日更新</small></div>
+    <div class="arrow">→</div>
+    <div class="box sub">RSSリーダー<small>開かない</small></div>
+    <div class="arrow">→</div>
+    <div class="box main">読まずに<br>たまる</div>
+  </div>
+</div>
+
+<!-- 例: 解消後の図。同じ並びで、変わった所だけ主役の色にする -->
+<div class="figure" id="fig-after">
+  <p class="title">Slackに流せば通勤中に読める</p>
+  <div class="row">
+    <div class="box sub">技術ブログ<small>毎日更新</small></div>
+    <div class="arrow">→</div>
+    <div class="box main">Slack<small>要約つき</small></div>
+    <div class="arrow">→</div>
+    <div class="box sub">通勤中に<br>読む</div>
+  </div>
+</div>
+
+</body>
+</html>
