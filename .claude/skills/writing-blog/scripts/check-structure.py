@@ -24,7 +24,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from _md import load, plain  # noqa: E402
 
-REQUIRED = ["slug", "title", "date", "tags", "headerImage", "templateKey", "useAi"]
+# useAi は筆者が「付けなくていい」と言った記事では外すので、必須にしない
+REQUIRED = ["slug", "title", "date", "tags", "headerImage", "templateKey"]
 VERB_END = re.compile(r"(する|した|できる|なる|れる|せる|[うくぐすつぬぶむる])$")
 CALL_END = re.compile(r"(ましょう|しよう|よう|ください)$")
 PREVIEW = re.compile(r"(次の章|次章|次の節|次節|後述|後ほど説明|以降の節)(では|で|から|します)")

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>紙芝居のコマ</title>
+<!--
+  振り返り・ポエムの記事用の紙芝居のコマ。いらすとやの素材に吹き出しとナレーションを付ける。
+  1コマを class="figure" と id を持つ要素で囲む。id がそのまま PNG のファイル名になる。
+  img の src は、いらすとやから落とした画像を置いた作業用フォルダへの相対パスにする（リポジトリに入れない）。
+
+  撮り方:
+    node .claude/skills/writing-blog/scripts/figures.mjs check この.html
+    node .claude/skills/writing-blog/scripts/figures.mjs shot  この.html static/images/blog/<slug>
+  撮ったら必ず画像を目で見る（吹き出しの1文字落ちは check で拾えない）。
+-->
+<style>
+  :root { --ink: #24292f; --sub: #656d76; --wood: #a8744a; --wood-dark: #7a5233; --paper: #fffdf6; --primary: #1bd77f; --primary-deeper: #288378; }
+  body { margin: 0; padding: 24px; background: #e9ecef; font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; color: var(--ink); }
+  .figure { width: 1000px; box-sizing: border-box; padding: 22px; background: linear-gradient(135deg, var(--wood), var(--wood-dark)); border-radius: 20px; margin-bottom: 32px; }
+  .paper { position: relative; background: var(--paper); border-radius: 8px; padding: 40px 36px 0; overflow: hidden; }
+  .no { position: absolute; top: 18px; left: 22px; font-size: 32px; font-weight: 700; color: #fff; background: var(--wood-dark); padding: 2px 18px; border-radius: 999px; }
+  .stage { display: flex; justify-content: space-around; align-items: flex-end; gap: 24px; padding-top: 40px; }
+  .actor { display: flex; flex-direction: column; align-items: center; flex: 1; }
+  .actor img { height: 300px; object-fit: contain; }
+  .actor.small img { height: 240px; }
+  .bubble { position: relative; background: #fff; border: 4px solid var(--ink); border-radius: 28px; padding: 18px 26px; font-size: 34px; font-weight: 700; line-height: 1.35; text-align: center; margin-bottom: 26px; max-width: 400px; }
+  .bubble::after { content: ""; position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%); border: 14px solid transparent; border-top: 16px solid var(--ink); }
+  .bubble.think { border-style: dashed; color: var(--sub); } /* 心の声 */
+  .narration { margin: 24px -36px 0; padding: 18px 36px; background: linear-gradient(135deg, var(--primary), var(--primary-deeper)); color: #fff; font-size: 34px; font-weight: 700; text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- 例: 主人公（business_man2_3_surprise）と AI（ai_dance_character）の2人のコマ -->
+<div class="figure" id="kami-after"><div class="paper">
+  <span class="no">その3</span>
+  <div class="stage">
+    <div class="actor"><div class="bubble">え、誰も<br>コード書いて<br>ないの！？</div><img src="irasutoya/business_man2_3_surprise.png" alt=""></div>
+    <div class="actor"><div class="bubble">仕様さえ決まれば<br>全部書きますよ〜</div><img src="irasutoya/ai_dance_character.png" alt=""></div>
+  </div>
+  <p class="narration">復帰したら、AIが全部書いてた</p>
+</div></div>
+
+</body>
+</html>
