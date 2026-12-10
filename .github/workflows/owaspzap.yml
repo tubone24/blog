@@ -10,7 +10,7 @@ env:
   cache-version: v3
 jobs:
   website-scan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: DAST (Dynamic Application Security Testing)
     steps:
       - name: Checkout source code
