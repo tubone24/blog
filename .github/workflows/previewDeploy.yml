@@ -81,7 +81,7 @@ jobs:
 #          NODE_AUTH_TOKEN: ${{secrets.GITHUB_TOKEN}}
 #        run: yarn install --frozen-lockfile
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
@@ -339,7 +339,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{secrets.GITHUB_TOKEN}}
         run: yarn format-yml
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     needs: check-skip-flags
     steps:
       - name: Checkout source code
@@ -576,7 +576,7 @@ jobs:
           cat .textlint.log | reviewdog -f=checkstyle -name="textlint" -reporter="github-pr-review"
 
   storybook:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     needs: check-skip-flags
     steps:
       - name: Checkout source code
@@ -674,7 +674,7 @@ jobs:
       matrix:
         os: [ubuntu-latest]
         width: [1920, 1200, 768, 400]
-    runs-on: ubuntu-24.04 # Playwright 1.58 does not support ubuntu-latest (26.04)
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
