@@ -32,7 +32,7 @@
     "lucide-react": "0.577.0",
     "opentype.js": "1.3.4",
     "pagecrypt": "^5.2.1",
-    "playwright": "1.58.2",
+    "playwright": "1.65.2",
     "prismjs": "1.30.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
