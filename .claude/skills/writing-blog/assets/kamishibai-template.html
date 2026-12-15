@@ -23,9 +23,14 @@
   .actor { display: flex; flex-direction: column; align-items: center; flex: 1; }
   .actor img { height: 300px; object-fit: contain; }
   .actor.small img { height: 240px; }
-  .bubble { position: relative; background: #fff; border: 4px solid var(--ink); border-radius: 28px; padding: 18px 26px; font-size: 34px; font-weight: 700; line-height: 1.35; text-align: center; margin-bottom: 26px; max-width: 400px; }
-  .bubble::after { content: ""; position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%); border: 14px solid transparent; border-top: 16px solid var(--ink); }
-  .bubble.think { border-style: dashed; color: var(--sub); } /* 心の声 */
+  .bubble { position: relative; background: #fff; border: 4px solid var(--ink); border-radius: 32px; padding: 18px 26px; font-size: 34px; font-weight: 700; line-height: 1.35; text-align: center; margin-bottom: 44px; max-width: 400px; }
+  /* しゃべりの吹き出し: 枠線つきのしっぽ。外側を線の色、内側を白で重ね、吹き出しの枠を切る */
+  .bubble::before { content: ""; position: absolute; left: calc(50% - 24px); bottom: -38px; width: 48px; height: 40px; background: var(--ink); clip-path: polygon(0 0, 100% 0, 22% 100%); }
+  .bubble::after { content: ""; position: absolute; left: calc(50% - 17px); bottom: -27px; width: 34px; height: 32px; background: #fff; clip-path: polygon(0 0, 100% 0, 20% 100%); }
+  /* 心の声: 点線の枠と、もくもくの丸 */
+  .bubble.think { border-style: dashed; color: var(--sub); }
+  .bubble.think::before { left: calc(50% - 14px); bottom: -34px; width: 20px; height: 20px; background: #fff; border: 4px solid var(--ink); border-radius: 50%; clip-path: none; }
+  .bubble.think::after { left: calc(50% - 30px); bottom: -52px; width: 10px; height: 10px; background: #fff; border: 4px solid var(--ink); border-radius: 50%; clip-path: none; }
   .narration { margin: 24px -36px 0; padding: 18px 36px; background: linear-gradient(135deg, var(--primary), var(--primary-deeper)); color: #fff; font-size: 34px; font-weight: 700; text-align: center; }
 </style>
 </head>
