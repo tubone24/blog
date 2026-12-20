@@ -8,70 +8,57 @@ jest.mock("react-ga4", () => ({
   event: jest.fn(),
 }));
 
-// SpeechSynthesis APIのモック
-const mockSpeak = jest.fn();
-const mockPause = jest.fn();
-const mockResume = jest.fn();
-const mockCancel = jest.fn();
-const mockGetVoices = jest.fn(() => [
-  { lang: "ja-JP", name: "Japanese Voice", default: true },
-  { lang: "en-US", name: "English Voice", default: false },
-]);
+// Worker 生成をモック (import.meta.url と chibi-runtime を Jest から隠す)
+const mockPostMessage = jest.fn();
+const mockTerminate = jest.fn();
+jest.mock("./createTtsWorker", () => ({
+  createTtsWorker: () => ({
+    postMessage: mockPostMessage,
+    terminate: mockTerminate,
+    onmessage: null,
+    onerror: null,
+  }),
+}));
 
-const mockSpeechSynthesis = {
-  speak: mockSpeak,
-  pause: mockPause,
-  resume: mockResume,
-  cancel: mockCancel,
-  getVoices: mockGetVoices,
-  speaking: false,
-  paused: false,
-  pending: false,
-  addEventListener: jest.fn(),
-  removeEventListener: jest.fn(),
-};
+// Web Audio API モック
+class MockAudioContext {
+  currentTime = 0;
 
-// SpeechSynthesisUtterance モック
-class MockSpeechSynthesisUtterance {
-  text: string;
-  lang: string = "";
-  rate: number = 1;
-  voice: SpeechSynthesisVoice | null = null;
-  onend: (() => void) | null = null;
-  onerror: ((event: { error: string }) => void) | null = null;
+  destination = {};
 
-  constructor(text: string) {
-    this.text = text;
-  }
+  resume = jest.fn(() => Promise.resolve());
+
+  suspend = jest.fn(() => Promise.resolve());
+
+  close = jest.fn(() => Promise.resolve());
 }
+
+const setSupported = () => {
+  Object.defineProperty(window, "AudioContext", {
+    value: MockAudioContext,
+    writable: true,
+    configurable: true,
+  });
+  Object.defineProperty(window, "isSecureContext", {
+    value: true,
+    writable: true,
+    configurable: true,
+  });
+  Object.defineProperty(window, "crypto", {
+    value: { subtle: {} },
+    writable: true,
+    configurable: true,
+  });
+  (global as unknown as { Worker: unknown }).Worker = jest.fn();
+};
 
 describe("TextToSpeech", () => {
   beforeAll(() => {
-    Object.defineProperty(window, "speechSynthesis", {
-      value: mockSpeechSynthesis,
-      writable: true,
-      configurable: true,
-    });
-
-    (
-      global as unknown as {
-        SpeechSynthesisUtterance: typeof MockSpeechSynthesisUtterance;
-      }
-    ).SpeechSynthesisUtterance = MockSpeechSynthesisUtterance;
+    setSupported();
   });
 
   beforeEach(() => {
     jest.clearAllMocks();
-  });
-
-  afterAll(() => {
-    delete (window as unknown as { speechSynthesis?: SpeechSynthesis })
-      .speechSynthesis;
-    delete (
-      global as unknown as {
-        SpeechSynthesisUtterance?: typeof MockSpeechSynthesisUtterance;
-      }
-    ).SpeechSynthesisUtterance;
   });
 
   describe("レンダリング", () => {
@@ -98,7 +85,7 @@ describe("TextToSpeech", () => {
   });
 
   describe("再生コントロール", () => {
-    it("再生ボタンクリックでspeakが呼ばれる", async () => {
+    it("再生ボタンクリックでWorkerに合成を依頼する", async () => {
       render(<TextToSpeech text="テスト文章" />);
 
       await waitFor(() => {
@@ -109,8 +96,11 @@ describe("TextToSpeech", () => {
       fireEvent.click(playButton);
 
       await waitFor(() => {
-        expect(mockSpeak).toHaveBeenCalled();
+        expect(mockPostMessage).toHaveBeenCalledWith(
+          expect.objectContaining({ text: "テスト文章", index: 0, speed: 1 }),
+        );
       });
+      expect(playButton).toHaveAttribute("aria-label", "読み込み中...");
     });
   });
 
@@ -171,16 +161,12 @@ describe("TextToSpeech", () => {
 
 describe("TextToSpeech - ブラウザ非対応時", () => {
   beforeAll(() => {
-    delete (window as unknown as { speechSynthesis?: SpeechSynthesis })
-      .speechSynthesis;
+    setSupported();
+    delete (window as unknown as { AudioContext?: unknown }).AudioContext;
   });
 
   afterAll(() => {
-    Object.defineProperty(window, "speechSynthesis", {
-      value: mockSpeechSynthesis,
-      writable: true,
-      configurable: true,
-    });
+    setSupported();
   });
 
   it("ブラウザ非対応時は何も表示しない", () => {
