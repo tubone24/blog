@@ -30,9 +30,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">60.71% </span>
+                <span class="strong">56% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>17/28</span>
+                <span class='fraction'>14/25</span>
             </div>
         
             
@@ -247,15 +247,13 @@
 <a name='L182'></a><a href='#L182'>182</a>
 <a name='L183'></a><a href='#L183'>183</a>
 <a name='L184'></a><a href='#L184'>184</a>
-<a name='L185'></a><a href='#L185'>185</a>
-<a name='L186'></a><a href='#L186'>186</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L185'></a><a href='#L185'>185</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -317,22 +315,22 @@
 <span class="cline-any cline-yes">20x</span>
 <span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -350,9 +348,9 @@
 <span class="cline-any cline-yes">20x</span>
 <span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -435,13 +433,12 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import React, { useCallback, useEffect, useState } from "react";
 import ReactGA from "react-ga4";
-import { useSpeechSynthesis } from "./hooks/useSpeechSynthesis";
+import { useChibiTts } from "./hooks/useChibiTts";
 import type { TextToSpeechProps } from "./types";
 import * as style from "./index.module.scss";
 &nbsp;
 const TextToSpeech: React.FC&lt;TextToSpeechProps&gt; = ({
   text,
-  lang = "auto",
   ariaLabel = "記事読み上げ",
 }) =&gt; {
   const {
@@ -454,7 +451,7 @@ const TextToSpeech: React.FC&lt;TextToSpeechProps&gt; = ({
     resume,
     stop,
     setRate,
-  } = useSpeechSynthesis();
+  } = useChibiTts();
 &nbsp;
   // SSR対応: クライアント側でのみisSupported を評価
   const [mounted, setMounted] = useState(false);
@@ -464,7 +461,7 @@ const TextToSpeech: React.FC&lt;TextToSpeechProps&gt; = ({
 &nbsp;
   const handlePlayPause = useCallback(() =&gt; {
     if (status === "idle" || <span class="branch-1 cbranch-no" title="branch not covered" >status === "loading")</span> {
-      speak(text, lang === "auto" ? undefined : <span class="branch-1 cbranch-no" title="branch not covered" >`${lang}-JP`)</span>;
+      speak(text);
       ReactGA.event({
         category: "TextToSpeech",
         action: "Start",
@@ -482,7 +479,7 @@ const TextToSpeech: React.FC&lt;TextToSpeechProps&gt; = ({
         action: "Resume",
       });
     }
-  }, [status, text, lang, speak, pause, resume]);
+  }, [status, text, speak, pause, resume]);
 &nbsp;
   const handleStop = useCallback(<span class="fstat-no" title="function not covered" >()</span> =&gt; {
 <span class="cstat-no" title="statement not covered" >    stop();</span>
@@ -501,8 +498,8 @@ const TextToSpeech: React.FC&lt;TextToSpeechProps&gt; = ({
 &nbsp;
   const getPlayPauseIcon = () =&gt; {
     switch (status) {
-<span class="branch-0 cbranch-no" title="branch not covered" >      case "loading":</span>
-<span class="cstat-no" title="statement not covered" >        return (</span>
+      case "loading":
+        return (
           &lt;svg
             className={style.spinner}
             width="14"
@@ -516,8 +513,8 @@ const TextToSpeech: React.FC&lt;TextToSpeechProps&gt; = ({
             &lt;path d="M7 2a5 5 0 0 1 5 5" /&gt;
           &lt;/svg&gt;
         );
-      case "playing":
-        return (
+<span class="branch-1 cbranch-no" title="branch not covered" >      case "playing":</span>
+<span class="cstat-no" title="statement not covered" >        return (</span>
           &lt;svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"&gt;
             &lt;rect x="2" y="1.5" width="3.5" height="11" rx="0.5" /&gt;
             &lt;rect x="8.5" y="1.5" width="3.5" height="11" rx="0.5" /&gt;
@@ -534,10 +531,10 @@ const TextToSpeech: React.FC&lt;TextToSpeechProps&gt; = ({
 &nbsp;
   const getPlayPauseLabel = () =&gt; {
     switch (status) {
-<span class="branch-0 cbranch-no" title="branch not covered" >      case "loading":</span>
-<span class="cstat-no" title="statement not covered" >        return "読み込み中...";</span>
-      case "playing":
-        return "一時停止";
+      case "loading":
+        return "読み込み中...";
+<span class="branch-1 cbranch-no" title="branch not covered" >      case "playing":</span>
+<span class="cstat-no" title="statement not covered" >        return "一時停止";</span>
 <span class="branch-2 cbranch-no" title="branch not covered" >      case "paused":</span>
 <span class="cstat-no" title="statement not covered" >        return "再開";</span>
       default:
@@ -570,7 +567,7 @@ const TextToSpeech: React.FC&lt;TextToSpeechProps&gt; = ({
         &lt;/button&gt;
 &nbsp;
         {(status === "playing" || status === "paused") &amp;&amp; (
-          &lt;button
+<span class="branch-2 cbranch-no" title="branch not covered" >          &lt;button</span>
             type="button"
             className={style.stopButton}
             onClick={handleStop}
@@ -625,7 +622,7 @@ export default TextToSpeech;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-09-24T12:37:02.762Z
+                at 2026-12-20T11:28:41.841Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
