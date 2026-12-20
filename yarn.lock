@@ -9306,6 +9306,11 @@ check-more-types@2.24.0:
   resolved "https://registry.yarnpkg.com/check-more-types/-/check-more-types-2.24.0.tgz#1420ffb10fd444dcfc79b43891bbfffd32a84600"
   integrity sha512-Pj779qHxV2tuapviy1bSZNEL1maXr13bPYpsvSDB68HlYcYuhlDrmGd63i0JHMCLKzc7rUSNIrpdJlhVlNwrxA==
 
+chibi-runtime@0.2.0:
+  version "0.2.0"
+  resolved "https://registry.yarnpkg.com/chibi-runtime/-/chibi-runtime-0.2.0.tgz#0edc8446f0424120e2c28577238f76a055ad1c21"
+  integrity sha512-SZGNz2PpJ8UfgDiFHBqMEDh9gOmuaOQ/32jTEAY0oEy8Z4/eHAdzvpqKtmunE3gxTPgZ2hSv5ibbeW4C7tqlBA==
+
 chokidar@^4.0.1, chokidar@^4.0.3:
   version "4.0.3"
   resolved "https://registry.yarnpkg.com/chokidar/-/chokidar-4.0.3.tgz#7be37a4c03c9aee1ecfe862a4a23b2c70c205d30"

@@ -1,12 +1,11 @@
 import React, { useCallback, useEffect, useState } from "react";
 import ReactGA from "react-ga4";
-import { useSpeechSynthesis } from "./hooks/useSpeechSynthesis";
+import { useChibiTts } from "./hooks/useChibiTts";
 import type { TextToSpeechProps } from "./types";
 import * as style from "./index.module.scss";
 
 const TextToSpeech: React.FC<TextToSpeechProps> = ({
   text,
-  lang = "auto",
   ariaLabel = "記事読み上げ",
 }) => {
   const {
@@ -19,7 +18,7 @@ const TextToSpeech: React.FC<TextToSpeechProps> = ({
     resume,
     stop,
     setRate,
-  } = useSpeechSynthesis();
+  } = useChibiTts();
 
   // SSR対応: クライアント側でのみisSupported を評価
   const [mounted, setMounted] = useState(false);
@@ -29,7 +28,7 @@ const TextToSpeech: React.FC<TextToSpeechProps> = ({
 
   const handlePlayPause = useCallback(() => {
     if (status === "idle" || status === "loading") {
-      speak(text, lang === "auto" ? undefined : `${lang}-JP`);
+      speak(text);
       ReactGA.event({
         category: "TextToSpeech",
         action: "Start",
@@ -47,7 +46,7 @@ const TextToSpeech: React.FC<TextToSpeechProps> = ({
         action: "Resume",
       });
     }
-  }, [status, text, lang, speak, pause, resume]);
+  }, [status, text, speak, pause, resume]);
 
   const handleStop = useCallback(() => {
     stop();

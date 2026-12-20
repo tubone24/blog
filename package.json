@@ -25,6 +25,7 @@
     "axios": "1.20.0",
     "babel-loader": "8.3.0",
     "bootstrap": "5.3.8",
+    "chibi-runtime": "0.2.0",
     "dayjs": "1.11.20",
     "dotenv": "16.4.7",
     "gray-matter": "4.0.3",
