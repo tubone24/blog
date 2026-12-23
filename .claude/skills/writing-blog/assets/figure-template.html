@@ -64,5 +64,54 @@
   </div>
 </div>
 
+<!--
+  例: モチベーショングラフ（振り返り・ポエムの記事用）。点は6つまで。
+  点の座標は polyline と circle と注記の left/top をそろえて動かす。
+  figures.mjs check は SVG の線と文字の重なりを見ないので、撮った画像を目で確かめる。
+-->
+<style>
+  .chart { position: relative; width: 904px; height: 830px; }
+  .chart svg { position: absolute; left: 0; top: 0; }
+  .note { position: absolute; font-size: 32px; font-weight: 700; line-height: 1.25; white-space: nowrap; transform: translateX(-50%); }
+  .note.low { color: var(--sub); }
+  .axis { position: absolute; font-size: 32px; color: var(--sub); white-space: nowrap; transform: translateX(-50%); top: 760px; }
+  .ylabel { position: absolute; font-size: 32px; color: var(--sub); left: 0; }
+</style>
+<div class="figure" id="motivation-graph">
+  <p class="title">育休前から今までのモチベーション</p>
+  <div class="chart">
+    <svg width="904" height="830" viewBox="0 0 904 830">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1bd77f"/>
+          <stop offset="1" stop-color="#288378"/>
+        </linearGradient>
+      </defs>
+      <line x1="60" y1="380" x2="900" y2="380" stroke="#adb5bd" stroke-width="3" stroke-dasharray="10 10"/>
+      <polyline fill="none" stroke="url(#g)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"
+        points="110,230 250,120 390,470 530,360 670,620 820,300"/>
+      <g fill="#15a863">
+        <circle cx="110" cy="230" r="14"/><circle cx="250" cy="120" r="14"/><circle cx="390" cy="470" r="14"/>
+        <circle cx="530" cy="360" r="14"/><circle cx="670" cy="620" r="14"/><circle cx="820" cy="300" r="14"/>
+      </g>
+    </svg>
+    <div class="ylabel" style="top: 20px;">高</div>
+    <div class="ylabel" style="top: 600px;">低</div>
+    <!-- 上がった所は濃い文字（.note）、下がった所は補足の色（.note.low）。下がった点の注記は点の下に置く -->
+    <div class="note" style="left: 110px; top: 150px;">速い！</div>
+    <div class="note" style="left: 250px; top: 40px;">作るの楽しい！</div>
+    <div class="note low" style="left: 390px; top: 500px;">誰も書いてない</div>
+    <div class="note" style="left: 530px; top: 280px;">mspec</div>
+    <div class="note low" style="left: 670px; top: 655px;">面白い…？</div>
+    <div class="note" style="left: 790px; top: 180px;">仕組みを<br>作ろう</div>
+    <div class="axis" style="left: 110px;">育休前</div>
+    <div class="axis" style="left: 250px;">育休中</div>
+    <div class="axis" style="left: 390px;">復帰</div>
+    <div class="axis" style="left: 530px;">5月</div>
+    <div class="axis" style="left: 670px;">どん底</div>
+    <div class="axis" style="left: 820px;">今</div>
+  </div>
+</div>
+
 </body>
 </html>
